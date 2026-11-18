@@ -32,8 +32,8 @@ save(filename,'PWMcmdMono','speedMono')% % save post-processed measurements
 plot(PWMcmdRaw,speedRaw)   % raw speed measurements
 hold on
 plot(PWMcmdMono,speedMono) % non-monotonic measurements filtered out
-
 title('100:1 Gearbox Motor Steady State Response')
 xlabel('PWM Command')
 ylabel('Measured Speed (rpm)')
 legend('Raw Data','Monotonic Data')
+figure();
