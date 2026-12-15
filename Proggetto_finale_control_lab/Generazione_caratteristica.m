@@ -1,6 +1,6 @@
 clc
 close all
-arduinoIP = '172.20.10.4';
+arduinoIP = '10.41.156.146';
 
 %% Generazione caratteristica del motore
 % 1. Create test data
@@ -11,7 +11,7 @@ PWMcmdRaw = (-maxPWM:incrPWM:maxPWM)'; % column vector of duty cycles from -1 to
 % 2. Create and initialize device objects
 clear a carrier dcm enc                % Delete existing device objects
 
-a = arduino;
+a = arduino(arduinoIP,'Nano33IoT');
 carrier = motorCarrier(a);
 dcm = dcmotor(carrier,'M1');           % Connect a DC motor at 'M1' port on the Arduino Nano Motor Carrier board
 enc = rotaryEncoder(carrier,1);        % Connect the encoder of 'M1' at the encoder port 1 on the Arduino Nano Motor Carrier board

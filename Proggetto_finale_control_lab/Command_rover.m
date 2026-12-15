@@ -8,8 +8,8 @@ load offsetCalibrationRover.mat;
 
 %% Dimensioni Arena
 
-arenaHeight= 42;
-arenaWidth = 59.4;
+arenaHeight= 50;
+arenaWidth = 70;
 
 % Calculate the conversion factor to change between pixels and centimeters
 arenaWidthPx = max(newCorners(:,1)) - min(newCorners(:,1));
@@ -49,15 +49,15 @@ orthoViewRover = im2orthoview(im,tform,outputView, outputSize);
 [cmRoverInitial(1), cmRoverInitial(2)] = getLocation(discCenterX, discCenterY, newCorners,...
     horzOffsetRange, verticalOffsetRange, arenaHeight, cmsPerPx);
 
-desiredX = cmRoverInitial(2)+20;
+desiredX = cmRoverInitial(2)+30;
 
 
 %% Collegamento al fottuto arduino
-%t  = tcpclient('10.217.43.215', 25000, 'Timeout', 10);
-%t.ByteOrder = 'little-endian';   % note the hyphen
+t  = tcpclient('10.41.156.146', 25000, 'Timeout', 10);
+t.ByteOrder = 'little-endian';   % note the hyphen
 
-%t1 = tcpclient('10.217.43.215', 25001, 'Timeout', 10);
-%t1.ByteOrder = 'little-endian';
+t1 = tcpclient('10.41.156.146', 25001, 'Timeout', 10);
+t1.ByteOrder = 'little-endian';
 
 
 %% Movimento
